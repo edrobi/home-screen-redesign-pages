@@ -62,7 +62,7 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
 
 /* ── Main Layout ── */
 .main-layout { display: flex; justify-content: center; gap: 0; padding: 32px 40px 60px; align-items: flex-start; }
-.phone-frame { width: 390px; min-width: 390px; background: var(--surface-secondary); border-radius: 40px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); position: sticky; top: 80px; flex-shrink: 0; }
+.phone-frame { width: 390px; min-width: 390px; height: 844px; background: var(--surface-secondary); border-radius: 40px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); position: sticky; top: 32px; flex-shrink: 0; display: flex; flex-direction: column; }
 .annotations-col { width: 420px; min-width: 340px; max-width: 420px; padding-left: 24px; display: flex; flex-direction: column; gap: 12px; }
 .anno-card { background: var(--surface-primary); border-radius: var(--radius-md); border-left: 4px solid var(--anno-border); padding: 16px 18px; box-shadow: var(--shadow-card); position: relative; }
 .anno-card::before { content: ''; position: absolute; left: -16px; top: 18px; width: 12px; height: 2px; background: var(--anno-border); }
@@ -76,8 +76,10 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
 .anno-body .mx-tag { display: inline-block; background: #7C3AED; color: white; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.3px; margin-right: 4px; vertical-align: middle; }
 
 /* ── Shared phone pieces ── */
-.status-bar { height: 54px; background: var(--stash-navy-deep); display: flex; align-items: flex-end; justify-content: space-between; padding: 0 28px 8px; color: var(--text-inverse); font-size: 14px; font-weight: 600; }
+.status-bar { height: 54px; flex-shrink: 0; background: var(--stash-navy-deep); display: flex; align-items: flex-end; justify-content: space-between; padding: 0 28px 8px; color: var(--text-inverse); font-size: 14px; font-weight: 600; }
 .status-bar-right { display: flex; gap: 6px; align-items: center; }
+.phone-scroll-area { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.phone-scroll-area::-webkit-scrollbar { display: none; }
 .toolbar { background: var(--stash-navy-deep); padding: 8px 20px 14px; display: flex; align-items: center; justify-content: space-between; }
 .toolbar-left { display: flex; align-items: center; gap: 12px; }
 .avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--stash-green), var(--stash-teal)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 14px; }
@@ -85,9 +87,7 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
 .toolbar-right { display: flex; align-items: center; gap: 12px; }
 .toolbar-icon { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.7); }
 .toolbar-icon svg { width: 20px; height: 20px; }
-.upgrade-pill { background: linear-gradient(135deg, var(--stash-green), var(--stash-teal)); color: white; font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: var(--radius-full); letter-spacing: 0.3px; }
-.stashplus-badge { background: linear-gradient(135deg, #C9A84C, #E8D48B); color: var(--stash-navy); font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: var(--radius-full); letter-spacing: 0.3px; }
-.tab-bar { position: sticky; bottom: 0; background: var(--surface-primary); border-top: 1px solid var(--border-light); display: flex; justify-content: space-around; padding: 8px 0 24px; }
+.tab-bar { flex-shrink: 0; background: var(--surface-primary); border-top: 1px solid var(--border-light); display: flex; justify-content: space-around; padding: 8px 0 24px; }
 .tab-item { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
 .tab-item svg { width: 22px; height: 22px; color: var(--text-tertiary); }
 .tab-item.active svg { color: var(--stash-green); }
@@ -120,8 +120,6 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
 .advisor-body { font-size: 16px; line-height: 1.55; color: var(--text-primary); margin-bottom: 16px; }
 .advisor-body strong { font-weight: 700; color: var(--stash-navy); }
 .advisor-cta { display: block; width: 100%; padding: 14px; background: var(--stash-green); color: white; border: none; border-radius: var(--radius-md); font-family: var(--font-body); font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; }
-.advisor-upsell { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-light); font-size: 12px; color: var(--text-tertiary); display: flex; align-items: center; gap: 6px; }
-.advisor-upsell a { color: var(--stash-green); font-weight: 600; text-decoration: none; }
 .value-strip-container { margin: 0 0 8px; padding: 0 16px; }
 .value-strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0; scrollbar-width: none; }
 .value-strip::-webkit-scrollbar { display: none; }
@@ -133,10 +131,6 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
 .value-pill-icon.amber { background: #FEF3C7; color: #D97706; }
 .value-pill-number { font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--text-primary); white-space: nowrap; }
 .value-pill-label { font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
-.value-pill.locked { opacity: 0.5; position: relative; }
-.value-pill.locked .value-pill-number { filter: blur(4px); }
-.lock-badge { position: absolute; top: -4px; right: -4px; width: 18px; height: 18px; background: var(--stash-navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-.lock-badge svg { width: 10px; height: 10px; color: white; }
 .accounts-section { margin: 0 16px 8px; }
 .account-card { background: var(--surface-card); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 8px; box-shadow: var(--shadow-card); display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
 .account-left { display: flex; align-items: center; gap: 12px; }
@@ -188,8 +182,6 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
 .market-card-time { font-size: 11px; color: var(--text-tertiary); }
 .market-card-body { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
 .market-card-impact { margin-top: 10px; padding: 8px 12px; background: var(--stash-green-light); border-radius: var(--radius-sm); font-size: 12px; color: var(--stash-green-dark); font-weight: 500; }
-.market-card-impact.locked-impact { background: var(--surface-secondary); color: var(--text-tertiary); filter: blur(2px); }
-.impact-lock-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; filter: none; font-size: 11px; font-weight: 600; color: var(--stash-green); background: rgba(245,246,248,0.7); border-radius: var(--radius-sm); }
 .recs-section { margin: 0 16px 8px; }
 .recs-scroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
 .recs-scroll::-webkit-scrollbar { display: none; }
@@ -214,7 +206,6 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
 .dirB-score-ring svg { transform: rotate(-90deg); }
 .dirB-score-ring .ring-bg { fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 10; }
 .dirB-score-ring .ring-fill { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
-.dirB-score-ring .ring-potential { fill: none; stroke: rgba(255,255,255,0.12); stroke-width: 10; stroke-dasharray: 4 6; }
 .dirB-score-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
 .dirB-score-number { font-family: var(--font-display); font-size: 48px; font-weight: 800; color: white; line-height: 1; }
 .dirB-score-label { font-size: 11px; color: rgba(255,255,255,0.5); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
@@ -222,8 +213,6 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
 .dirB-balance-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
 .dirB-balance-value { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: white; }
 .dirB-balance-change { font-size: 13px; color: var(--stash-green); font-weight: 600; }
-.dirB-potential-hint { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 6px; }
-.dirB-potential-hint a { color: var(--stash-teal); text-decoration: none; font-weight: 600; }
 
 /* Mini Rings */
 .dirB-mini-rings { display: flex; justify-content: center; gap: 20px; padding: 16px 20px 8px; background: var(--surface-secondary); }
@@ -446,11 +435,15 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
 .dirD-braze-text { flex: 1; }
 .dirD-braze-title { font-size: 14px; font-weight: 600; color: white; }
 .dirD-braze-sub { font-size: 12px; color: rgba(255,255,255,0.5); }
-.dirD-quick-actions { display: flex; gap: 8px; padding: 0 0 8px; }
-.dirD-quick-btn { flex: 1; padding: 12px; background: var(--surface-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--text-primary); cursor: pointer; text-align: center; box-shadow: var(--shadow-card); display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.dirD-quick-btn svg { width: 20px; height: 20px; color: var(--stash-green); }
+.dirD-quick-actions { display: flex; gap: 8px; padding: 8px 16px; background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--border-light); flex-shrink: 0; z-index: 5; }
+.dirD-quick-btn { flex: 1; padding: 10px 8px; background: var(--surface-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); font-family: var(--font-body); font-size: 12px; font-weight: 600; color: var(--text-primary); cursor: pointer; text-align: center; display: flex; align-items: center; justify-content: center; gap: 5px; }
+.dirD-quick-btn svg { width: 16px; height: 16px; color: var(--stash-green); flex-shrink: 0; }
 .dirD-quick-btn:first-child { background: var(--stash-green); color: white; border-color: var(--stash-green); }
 .dirD-quick-btn:first-child svg { color: white; }
+.dirD-last-earn { margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.dirD-last-earn-icon { width: 16px; height: 16px; color: var(--stash-teal); flex-shrink: 0; }
+.dirD-last-earn-text { font-size: 12px; color: rgba(255,255,255,0.55); }
+.dirD-last-earn-text strong { color: var(--stash-teal); font-weight: 600; }
 .anno-body .from-tag { display: inline-block; background: #6366F1; color: white; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.3px; margin-right: 4px; vertical-align: middle; }
 .anno-body .fix-tag { display: inline-block; background: #EF4444; color: white; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.3px; margin-right: 4px; vertical-align: middle; }
 </style>
@@ -472,11 +465,6 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
   </div>
   <div class="dir-sep"></div>
   <div class="control-group">
-    <span class="control-group-label">Tier:</span>
-    <button class="control-btn active" data-tier="stashplus" onclick="setTier('stashplus')">Stash+</button>
-    <button class="control-btn" data-tier="starter" onclick="setTier('starter')">Starter</button>
-  </div>
-  <div class="control-group">
     <span class="control-group-label">State:</span>
     <button class="control-btn active" data-state="optimized" onclick="setState('optimized')">Fully Set Up</button>
     <button class="control-btn" data-state="no-autostash" onclick="setState('no-autostash')">No Auto-Stash</button>
@@ -491,31 +479,33 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
 <div class="main-layout" id="dirA">
   <div class="phone-frame">
     <div class="status-bar"><span>9:41</span><div class="status-bar-right"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l22 22"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="6" width="4" height="12" rx="1"/><rect x="7" y="4" width="4" height="14" rx="1"/><rect x="13" y="2" width="4" height="16" rx="1"/><rect x="19" y="0" width="4" height="18" rx="1"/></svg><svg width="22" height="12" viewBox="0 0 22 12" fill="none"><rect x="0" y="1" width="18" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="3" width="13" height="6" rx="1" fill="currentColor"/><path d="M19.5 4.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
-    <div class="toolbar"><div class="toolbar-left"><div class="avatar">JR</div><span class="toolbar-logo">Stash</span></div><div class="toolbar-right"><div class="toolbar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div><span class="upgrade-pill" id="tierBadge-starter">Upgrade</span><span class="stashplus-badge hidden" id="tierBadge-stashplus">Stash+</span></div></div>
+    <div class="phone-scroll-area">
+    <div class="toolbar"><div class="toolbar-left"><div class="avatar">JR</div><span class="toolbar-logo">Stash</span></div><div class="toolbar-right"><div class="toolbar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
     <div class="hero"><div class="hero-greeting">Good morning, Jordan</div><div class="hero-balance" id="A-hero-balance">$12,847</div><div class="hero-change"><span class="hero-change-value" id="A-hero-change-val">+$342.18</span><span class="hero-change-pct" id="A-hero-change-pct">(+2.73%) this month</span></div><div class="hero-managing" id="hero-managing">Stash is managing <span class="managed-value">$8,430</span> for you</div><div class="sparkline-container"><svg class="sparkline-svg" viewBox="0 0 350 50" preserveAspectRatio="none"><defs><linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(0,161,75,0.3)"/><stop offset="100%" stop-color="rgba(0,161,75,0)"/></linearGradient></defs><path d="M0,40 C30,38 60,35 90,30 C120,25 140,28 170,22 C200,16 220,20 250,15 C280,10 310,12 350,5 L350,50 L0,50 Z" fill="url(#sparkGrad)"/><path d="M0,40 C30,38 60,35 90,30 C120,25 140,28 170,22 C200,16 220,20 250,15 C280,10 310,12 350,5" fill="none" stroke="var(--stash-green)" stroke-width="2"/><circle cx="350" cy="5" r="4" fill="var(--stash-green)"/></svg></div><div class="time-toggles"><button class="time-toggle">1W</button><button class="time-toggle active">1M</button><button class="time-toggle">3M</button><button class="time-toggle">1Y</button></div></div>
     <div class="scroll-content">
-      <div class="advisor-card" id="advisor-optimized"><div class="advisor-header"><div class="advisor-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><span class="advisor-label">Your Advisor</span></div><div class="advisor-body">Your portfolio is <strong>well-positioned</strong> this week. Markets are up 1.2% and your Smart Portfolio is tracking ahead of benchmark. Your auto-investing at <strong>$50/week</strong> has you on pace to reach <strong>$15,000 by September</strong>.</div><button class="advisor-cta">View Portfolio Insights</button><div class="advisor-upsell hidden" id="advisor-upsell-optimized"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 3c1.66 0 3 1.34 3 3v2H9V6c0-1.66 1.34-3 3-3z"/></svg><span>Personalized insights are a Stash+ feature. <a href="#">Upgrade to unlock</a></span></div></div>
-      <div class="advisor-card hidden" id="advisor-no-autostash"><div class="advisor-header"><div class="advisor-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><span class="advisor-label">Your Advisor</span></div><div class="advisor-body">I'd recommend starting with <strong>$25/week</strong> in auto-investing. Based on your profile, that could grow to <strong>$14,200 in 5 years</strong> -- and you won't have to think about it.</div><button class="advisor-cta">Start Auto-Investing</button><div class="advisor-upsell hidden" id="advisor-upsell-noautostash"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 3c1.66 0 3 1.34 3 3v2H9V6c0-1.66 1.34-3 3-3z"/></svg><span>Stash+ members get personalized portfolio recommendations. <a href="#">Upgrade</a></span></div></div>
-      <div class="advisor-card hidden" id="advisor-no-dd"><div class="advisor-header"><div class="advisor-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><span class="advisor-label">Your Advisor</span></div><div class="advisor-body">You're leaving money on the table. Setting up <strong>direct deposit</strong> unlocks <strong>Stock-Back rewards</strong> on every purchase -- that's free stock every time you spend. Plus, get paid up to <strong>2 days early</strong>.</div><button class="advisor-cta">Set Up Direct Deposit</button><div class="advisor-upsell hidden" id="advisor-upsell-nodd"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 3c1.66 0 3 1.34 3 3v2H9V6c0-1.66 1.34-3 3-3z"/></svg><span>Stash+ members get personalized spending insights. <a href="#">Upgrade</a></span></div></div>
+      <div class="advisor-card" id="advisor-optimized"><div class="advisor-header"><div class="advisor-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><span class="advisor-label">Your Advisor</span></div><div class="advisor-body">Your portfolio is <strong>well-positioned</strong> this week. Markets are up 1.2% and your Smart Portfolio is tracking ahead of benchmark. Your auto-investing at <strong>$50/week</strong> has you on pace to reach <strong>$15,000 by September</strong>.</div><button class="advisor-cta">View Portfolio Insights</button></div>
+      <div class="advisor-card hidden" id="advisor-no-autostash"><div class="advisor-header"><div class="advisor-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><span class="advisor-label">Your Advisor</span></div><div class="advisor-body">I'd recommend starting with <strong>$25/week</strong> in auto-investing. Based on your profile, that could grow to <strong>$14,200 in 5 years</strong> -- and you won't have to think about it.</div><button class="advisor-cta">Start Auto-Investing</button></div>
+      <div class="advisor-card hidden" id="advisor-no-dd"><div class="advisor-header"><div class="advisor-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><span class="advisor-label">Your Advisor</span></div><div class="advisor-body">You're leaving money on the table. Setting up <strong>direct deposit</strong> unlocks <strong>Stock-Back rewards</strong> on every purchase -- that's free stock every time you spend. Plus, get paid up to <strong>2 days early</strong>.</div><button class="advisor-cta">Set Up Direct Deposit</button></div>
       <div class="value-strip-container"><div class="section-title">Value Stash Has Delivered</div><div class="value-strip" id="valueStrip"></div></div>
       <div class="accounts-section"><div class="section-title">Your Accounts</div><div class="account-card"><div class="account-left"><div class="account-icon invest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div><div class="account-name">Invest</div><div class="account-subtitle" id="invest-subtitle">Smart Portfolio: <span class="highlight-green">on track</span></div></div></div><div style="display:flex;align-items:center"><div class="account-right"><div class="account-balance" id="A-invest-bal">$8,430</div><div class="account-change" id="A-invest-chg">+$218.40</div></div><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div></div><div class="account-card"><div class="account-left"><div class="account-icon bank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><div><div class="account-name">Bank</div><div class="account-subtitle" id="A-bank-subtitle"><span class="highlight-green">$12.47 earned</span> in Stock-Back this mo.</div></div></div><div style="display:flex;align-items:center"><div class="account-right"><div class="account-balance" id="A-bank-bal">$2,156</div><div class="account-change" id="A-bank-chg">+$12.47</div></div><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div></div><div class="account-card"><div class="account-left"><div class="account-icon retire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><div class="account-name">Retire</div><div class="account-subtitle" id="A-retire-subtitle">Roth IRA &middot; On track</div></div></div><div style="display:flex;align-items:center"><div class="account-right"><div class="account-balance" id="A-retire-bal">$2,261</div><div class="account-change" id="A-retire-chg">+$111.31</div></div><svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div></div></div>
       <div class="money-working-section"><div class="section-title">Your Money, Working</div><div class="money-cards"><div class="money-card"><div class="money-card-header"><div class="money-card-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><span class="money-card-title">Auto-Stash</span></div><div class="money-card-value">$50/wk</div><div class="money-card-detail">Stash has auto-invested<br><strong style="color:var(--stash-green)">$1,247</strong> for you this year</div><div class="mini-progress"><div class="mini-progress-fill" style="width:62%"></div></div><div class="money-card-footer"><strong>Next:</strong> Thu, Apr 10 &middot; <strong>Goal:</strong> $2,000/yr</div></div><div class="money-card"><div class="money-card-header"><div class="money-card-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div><span class="money-card-title">Stock-Back Rewards</span></div><div class="money-card-value" style="color:var(--stash-teal)">$12.47</div><div class="money-card-detail">Earned this month from everyday spending</div><div class="mini-bars"><div class="mini-bar" style="height:40%"></div><div class="mini-bar" style="height:55%"></div><div class="mini-bar" style="height:45%"></div><div class="mini-bar" style="height:70%"></div><div class="mini-bar" style="height:60%"></div><div class="mini-bar" style="height:85%"></div></div><div class="money-card-footer"><strong>Total earned:</strong> $127.30 in stock rewards</div></div><div class="money-card" id="dd-card-active"><div class="money-card-header"><div class="money-card-icon navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4h-4z"/></svg></div><span class="money-card-title">Direct Deposit</span></div><div class="money-card-value">$2,847</div><div class="money-card-detail">Next deposit: <strong>Fri, Apr 11</strong></div><div class="dd-unlock"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg> Get paid up to 2 days early</div><div class="money-card-footer"><strong>Stock-Back:</strong> Active</div></div><div class="money-card hidden" id="dd-card-inactive"><div class="money-card-header"><div class="money-card-icon navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4h-4z"/></svg></div><span class="money-card-title">Direct Deposit</span></div><div class="money-card-detail" style="margin-top:4px;margin-bottom:8px;font-size:14px;color:var(--text-primary);font-weight:500">Unlock the full Stash ecosystem</div><div class="money-card-detail" style="margin-bottom:0"><div class="dd-unlock" style="margin:0 0 4px"><svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Stock-Back rewards on every purchase</div><div class="dd-unlock" style="margin:0 0 4px"><svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Get paid up to 2 days early</div><div class="dd-unlock" style="margin:0"><svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> FDIC-insured up to $250K</div></div><button class="dd-cta">Set Up Direct Deposit</button></div></div></div>
       <div class="braze-banner"><div class="braze-tag">Featured</div><div class="braze-title">Tax season isn't over -- maximize your IRA</div><div class="braze-subtitle">You still have time to contribute for 2025.</div></div>
-      <div class="market-section"><div class="section-title">Market Context</div><div class="market-card"><div class="market-card-header"><span class="market-card-title">S&P 500 hits new high</span><span class="market-card-time">2h ago</span></div><div class="market-card-body">The S&P 500 rose 1.2% today, driven by strong tech earnings. Broad market strength benefits diversified portfolios.</div><div class="market-card-impact" id="market-impact-unlocked">Your Smart Portfolio is up $48.20 today, tracking 0.3% above benchmark.</div><div style="position:relative" id="market-impact-locked" class="hidden"><div class="market-card-impact locked-impact">Your Smart Portfolio impact details...</div><div class="impact-lock-overlay">Unlock portfolio impact with Stash+</div></div></div></div>
+      <div class="market-section"><div class="section-title">Market Context</div><div class="market-card"><div class="market-card-header"><span class="market-card-title">S&P 500 hits new high</span><span class="market-card-time">2h ago</span></div><div class="market-card-body">The S&P 500 rose 1.2% today, driven by strong tech earnings. Broad market strength benefits diversified portfolios.</div><div class="market-card-impact">Your Smart Portfolio is up $48.20 today, tracking 0.3% above benchmark.</div></div></div>
       <div class="recs-section"><div class="section-title">Recommended for You</div><div class="recs-scroll"><div class="rec-card"><div class="rec-card-image green-bg"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--stash-green)" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div class="rec-card-body"><div class="rec-card-label">Advisor Pick</div><div class="rec-card-title">Diversify with Clean Energy</div><div class="rec-card-desc">Aligns with your risk profile.</div></div></div><div class="rec-card"><div class="rec-card-image navy-bg"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--stash-navy)" stroke-width="1.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="rec-card-body"><div class="rec-card-label">Financial Tip</div><div class="rec-card-title">Increase Auto-Stash by $10</div><div class="rec-card-desc">$10/wk more = $520 more per year.</div></div></div><div class="rec-card"><div class="rec-card-image amber-bg"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div class="rec-card-body"><div class="rec-card-label">Retirement</div><div class="rec-card-title">Max your 2026 IRA</div><div class="rec-card-desc">$1,200 of $7,000 contributed.</div></div></div></div></div>
       <div class="footer"><div class="footer-links"><div class="footer-link"><span class="footer-link-text">Manage Auto-Stash Settings</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div><div class="footer-link"><span class="footer-link-text">Stash Offers & Bonuses</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div><div class="footer-link"><span class="footer-link-text">Refer a Friend, Get $20</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div></div><div class="footer-disclosure">Investment advisory services offered by Stash Investments LLC, an SEC-registered investment adviser. All investing involves risk, including loss of principal.</div></div>
+    </div>
     </div>
     <div class="tab-bar"><div class="tab-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="tab-label">My Stash</span></div><div class="tab-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span class="tab-label">Invest</span></div><div class="tab-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="tab-label">Transfer</span></div><div class="tab-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span class="tab-label">Bank</span></div><div class="tab-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="tab-label">Profile</span></div></div>
   </div>
   <div class="annotations-col">
-    <div class="anno-card"><div class="anno-title"><span class="anno-section-num">1</span> Toolbar</div><div class="anno-body"><span class="mx-tag">Mixpanel</span> Current upgrade module: <span class="dp">138K views, 9K clicks, 0% funnel completion</span>. Replaced with contextual tier badging.<span class="insight">The old module occupied prime space with zero ROI. Tier badging costs zero pixels and builds identity.</span></div></div>
+    <div class="anno-card"><div class="anno-title"><span class="anno-section-num">1</span> Toolbar</div><div class="anno-body"><span class="mx-tag">Mixpanel</span> Current upgrade module: <span class="dp">138K views, 9K clicks, 0% funnel completion</span>. Replaced with clean branding.<span class="insight">The old module occupied prime space with zero ROI. Clean toolbar frees space for what matters.</span></div></div>
     <div class="anno-card"><div class="anno-title"><span class="anno-section-num">2</span> Portfolio Hero</div><div class="anno-body"><span class="brand-tag">Brand GTM</span> "Stash is managing $X for you" subline makes the advisor relationship tangible. <span class="cac-tag">CAC Analysis</span> Fights the <span class="dp">38% month-12 Stash+ Annual renewal cliff</span>.<span class="insight">Every session answers: "Why do I pay for Stash?"</span></div></div>
     <div class="anno-card"><div class="anno-title"><span class="anno-section-num">3</span> Your Advisor Says</div><div class="anno-body"><span class="brand-tag">Brand GTM</span> This card IS the brand promise. <span class="mx-tag">Mixpanel</span> HomeCtaView has <span class="dp">5.6% click-through</span>. Projection clicks: <span class="dp">66K users</span>. <span class="cac-tag">CAC</span> Upsell replaces the <span class="dp">0%-converting upgrade module</span>.<span class="insight">Advisor framing turns feature toggles into professional recommendations.</span></div></div>
     <div class="anno-card"><div class="anno-title"><span class="anno-section-num">4</span> Value Delivered Strip</div><div class="anno-body"><span class="cac-tag">CAC Analysis</span> Targets <span class="dp">38% Stash+ Annual churn at month 12</span>. <span class="mx-tag">Mixpanel</span> Stock-Back payouts reach <span class="dp">75K users</span> but total is never surfaced.<span class="insight">Retention = demonstrated value. This strip is anti-churn infrastructure.</span></div></div>
     <div class="anno-card"><div class="anno-title"><span class="anno-section-num">5</span> Accounts</div><div class="anno-body"><span class="mx-tag">Mixpanel</span> Stock-Back home funnel: <span class="dp">2% entry</span>. Making it the Bank subtitle puts it in front of every user. <span class="dp">75K users</span> earn payouts but never see the number.<span class="insight">Moving Stock-Back to Bank subtitle costs zero UI but multiplies surface-area by 50x.</span></div></div>
     <div class="anno-card"><div class="anno-title"><span class="anno-section-num">6</span> Your Money, Working</div><div class="anno-body"><span class="cac-tag">CAC</span> Transactional revenue: <span class="dp">~20% of total</span>, ramps <span class="dp">$10-$45</span>/sub. <span class="mx-tag">Mixpanel</span> Auto-Stash: <span class="dp">1.1% enable</span>, <span class="dp">1.8:1 disable ratio</span>. Stock-Back: <span class="dp">2% reach</span>. DD: <span class="dp">3 clicks in 90 days</span>.<span class="insight">DD unlocks Stock-Back, Stock-Back drives card usage, card usage drives revenue.</span></div></div>
     <div class="anno-card"><div class="anno-title"><span class="anno-section-num">7</span> Braze Banner</div><div class="anno-body">Existing server-driven placement preserved for marketing flexibility.</div></div>
-    <div class="anno-card"><div class="anno-title"><span class="anno-section-num">8</span> Market Context</div><div class="anno-body"><span class="brand-tag">Brand GTM</span> Renamed to align with <span class="dp">advisor-in-your-pocket</span> positioning. Portfolio impact (Stash+ only) reinforces managed value. <span class="cac-tag">CAC</span> GTM targets <span class="dp">growing managed portfolio participation</span>.<span class="insight">An advisor tells you what news means for YOUR money.</span></div></div>
+    <div class="anno-card"><div class="anno-title"><span class="anno-section-num">8</span> Market Context</div><div class="anno-body"><span class="brand-tag">Brand GTM</span> Renamed to align with <span class="dp">advisor-in-your-pocket</span> positioning. Portfolio impact reinforces managed value. <span class="cac-tag">CAC</span> GTM targets <span class="dp">growing managed portfolio participation</span>.<span class="insight">An advisor tells you what news means for YOUR money.</span></div></div>
     <div class="anno-card"><div class="anno-title"><span class="anno-section-num">9</span> Recommendations</div><div class="anno-body"><span class="brand-tag">Brand GTM</span> Targets <span class="dp">"under-advised" ICP ($75K-$200K)</span>. <span class="mx-tag">Mixpanel</span> <span class="dp">359K users</span> browse investments. Advisor-endorsed framing channels existing behavior.<span class="insight">"We think you'd benefit from..." is an advisor. "Featured product" is an ad.</span></div></div>
     <div class="anno-card"><div class="anno-title"><span class="anno-section-num">10</span> Footer</div><div class="anno-body">Simplified utility links + regulatory disclosures. Everything above handles engagement/conversion.</div></div>
   </div>
@@ -527,14 +517,14 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
 <div class="main-layout hidden" id="dirB">
   <div class="phone-frame">
     <div class="status-bar"><span>9:41</span><div class="status-bar-right"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l22 22"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="6" width="4" height="12" rx="1"/><rect x="7" y="4" width="4" height="14" rx="1"/><rect x="13" y="2" width="4" height="16" rx="1"/><rect x="19" y="0" width="4" height="18" rx="1"/></svg><svg width="22" height="12" viewBox="0 0 22 12" fill="none"><rect x="0" y="1" width="18" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="3" width="13" height="6" rx="1" fill="currentColor"/><path d="M19.5 4.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
-    <div class="toolbar"><div class="toolbar-left"><div class="avatar">JR</div><span class="toolbar-logo">Stash</span></div><div class="toolbar-right"><div class="toolbar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div><span class="upgrade-pill" id="B-tierBadge-starter">Upgrade</span><span class="stashplus-badge hidden" id="B-tierBadge-stashplus">Stash+</span></div></div>
+    <div class="phone-scroll-area">
+    <div class="toolbar"><div class="toolbar-left"><div class="avatar">JR</div><span class="toolbar-logo">Stash</span></div><div class="toolbar-right"><div class="toolbar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
 
     <!-- B-S2: Financial Health Score Hero -->
     <div class="dirB-hero">
       <div class="dirB-score-ring">
         <svg width="180" height="180" viewBox="0 0 180 180">
           <circle class="ring-bg" cx="90" cy="90" r="78"/>
-          <circle class="ring-potential hidden" id="B-ring-potential" cx="90" cy="90" r="78" stroke-dasharray="4 6"/>
           <circle class="ring-fill" id="B-ring-fill" cx="90" cy="90" r="78" stroke="url(#ringGrad)" stroke-dasharray="490" stroke-dashoffset="98"/>
           <defs><linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="var(--stash-green)"/><stop offset="100%" stop-color="var(--stash-teal)"/></linearGradient></defs>
         </svg>
@@ -548,7 +538,6 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
         <span class="dirB-balance-value" id="B-balance-val">$12,847</span>
         <span class="dirB-balance-change" id="B-balance-chg">+$342.18</span>
       </div>
-      <div class="dirB-potential-hint hidden" id="B-potential-hint">Your score could reach 850 with <a href="#">Stash+ insights</a></div>
     </div>
 
     <!-- B-S3: Mini Rings -->
@@ -665,6 +654,7 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
       <button class="dirB-quick-btn">Invest</button>
       <button class="dirB-quick-btn">Transfer</button>
     </div>
+    </div>
 
     <div class="tab-bar"><div class="tab-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="tab-label">My Stash</span></div><div class="tab-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span class="tab-label">Invest</span></div><div class="tab-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="tab-label">Transfer</span></div><div class="tab-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span class="tab-label">Bank</span></div><div class="tab-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="tab-label">Profile</span></div></div>
   </div>
@@ -673,7 +663,7 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
   <div class="annotations-col">
     <div class="anno-card"><div class="anno-title"><span class="anno-section-num">1</span> Design Philosophy</div><div class="anno-body"><span class="brand-tag">Strategy</span> Direction B inverts the UX model. Instead of <em>sections telling you about features</em>, your <em>money tells its own story</em> through a living feed. The engagement loop shifts from "read a recommendation, take action" to "see what happened, feel momentum."<br><br>Inspired by <strong>Apple Health rings</strong> (close your rings), <strong>Duolingo</strong> (streak + score), and <strong>Monzo</strong> (transaction feed). These are among the highest-retention consumer apps ever built.<span class="insight">Direction A says "here's what you should do." Direction B says "look what happened while you weren't watching." Both are valid -- they target different psychology.</span></div></div>
 
-    <div class="anno-card"><div class="anno-title"><span class="anno-section-num">2</span> Financial Health Score</div><div class="anno-body"><span class="cac-tag">CAC Analysis</span> The score improves when users adopt the exact features that drive revenue: <span class="dp">Auto-Stash (+200pts)</span>, <span class="dp">Direct Deposit (+200pts)</span>, <span class="dp">Stock-Back (+150pts)</span>. The incentive system IS the product adoption funnel -- disguised as a health metric.<br><br><span class="mx-tag">Mixpanel</span> Current home has no single "reason to return." D7 retention is <span class="dp">27%</span>. A score that changes daily creates a "check my score" habit loop -- the same pattern that drives <span class="dp">57% D1 retention</span> in fitness apps.<br><br><span class="cac-tag">CAC</span> For Starter users, the ring shows a dashed "potential" ceiling: "Your score could reach 850 with Stash+ insights." This creates intrinsic upgrade motivation through the score mechanic rather than a button that converts <span class="dp">0%</span>.<span class="insight">A single score that improves when users adopt Auto-Stash, DD, and Stock-Back is the most elegant growth hack possible. The user thinks they're improving their finances. They are -- and they're also adopting every feature we need them to adopt.</span></div></div>
+    <div class="anno-card"><div class="anno-title"><span class="anno-section-num">2</span> Financial Health Score</div><div class="anno-body"><span class="cac-tag">CAC Analysis</span> The score improves when users adopt the exact features that drive revenue: <span class="dp">Auto-Stash (+200pts)</span>, <span class="dp">Direct Deposit (+200pts)</span>, <span class="dp">Stock-Back (+150pts)</span>. The incentive system IS the product adoption funnel -- disguised as a health metric.<br><br><span class="mx-tag">Mixpanel</span> Current home has no single "reason to return." D7 retention is <span class="dp">27%</span>. A score that changes daily creates a "check my score" habit loop -- the same pattern that drives <span class="dp">57% D1 retention</span> in fitness apps.<br><br><span class="cac-tag">CAC</span> The ring shows progress toward the 850 ceiling, creating intrinsic motivation through the score mechanic rather than a button that converts <span class="dp">0%</span>.<span class="insight">A single score that improves when users adopt Auto-Stash, DD, and Stock-Back is the most elegant growth hack possible. The user thinks they're improving their finances. They are -- and they're also adopting every feature we need them to adopt.</span></div></div>
 
     <div class="anno-card"><div class="anno-title"><span class="anno-section-num">3</span> Sub-Score Rings</div><div class="anno-body"><span class="mx-tag">Mixpanel</span> Three rings break down the score into actionable domains: <strong>Investing</strong> (Auto-Stash consistency), <strong>Banking</strong> (DD + Stock-Back + card usage), <strong>Saving</strong> (deposits + retirement).<br><br>Incomplete rings have a "+" button. This directly targets: Auto-Stash home funnel (<span class="dp">1.1% conversion</span>), Stock-Back discoverability (<span class="dp">2% funnel entry</span>), and DD adoption (<span class="dp">3 clicks in 90 days</span>).<br><br>The "+" button on an incomplete ring is psychologically more powerful than a feature CTA because it appeals to <strong>completionism</strong> -- the same drive that makes Apple Watch users close their rings.<span class="insight">An incomplete ring creates mild discomfort. A "Set Up Direct Deposit" button creates indifference. Same outcome, 10x the motivation.</span></div></div>
 
@@ -693,7 +683,8 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
 <div class="main-layout hidden" id="dirC">
   <div class="phone-frame">
     <div class="status-bar"><span>9:41</span><div class="status-bar-right"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l22 22"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="6" width="4" height="12" rx="1"/><rect x="7" y="4" width="4" height="14" rx="1"/><rect x="13" y="2" width="4" height="16" rx="1"/><rect x="19" y="0" width="4" height="18" rx="1"/></svg><svg width="22" height="12" viewBox="0 0 22 12" fill="none"><rect x="0" y="1" width="18" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="3" width="13" height="6" rx="1" fill="currentColor"/><path d="M19.5 4.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
-    <div class="toolbar"><div class="toolbar-left"><div class="avatar">JR</div><span class="toolbar-logo">Stash</span></div><div class="toolbar-right"><div class="toolbar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div><span class="upgrade-pill" id="C-tierBadge-starter">Upgrade</span><span class="stashplus-badge hidden" id="C-tierBadge-stashplus">Stash+</span></div></div>
+    <div class="phone-scroll-area">
+    <div class="toolbar"><div class="toolbar-left"><div class="avatar">JR</div><span class="toolbar-logo">Stash</span></div><div class="toolbar-right"><div class="toolbar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
 
     <!-- C Hero: Balance -->
     <div class="dirC-hero">
@@ -784,6 +775,7 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
         <div class="footer-disclosure">Investment advisory services offered by Stash Investments LLC, an SEC-registered investment adviser. All investing involves risk, including loss of principal.</div>
       </div>
     </div>
+    </div>
 
     <div class="tab-bar"><div class="tab-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="tab-label">My Stash</span></div><div class="tab-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span class="tab-label">Invest</span></div><div class="tab-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="tab-label">Transfer</span></div><div class="tab-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span class="tab-label">Bank</span></div><div class="tab-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="tab-label">Profile</span></div></div>
   </div>
@@ -792,7 +784,7 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
   <div class="annotations-col">
     <div class="anno-card"><div class="anno-title"><span class="anno-section-num">1</span> Design Philosophy</div><div class="anno-body"><span class="sapphire-tag">Sapphire</span> Simon-Kucher research (N=291) ranks <span class="dp">Ease of use as the #3 purchase criterion</span> across all segments. "Financial advice / guidance" ranks <span class="dp">#13 out of 18</span>. Auto-Stash + AI Coach described as <span class="dp">"relatively unimportant"</span> to users.<br><br>Direction C inverts the typical fintech instinct to add more. Direction A has 10 sections. Direction B has a score, rings, and a feed. Direction C has <strong>five things on screen</strong>: balance, one action, accounts, rewards, quick actions. Nothing else.<br><br><span class="brand-tag">Brand GTM</span> "We show you what to invest in. How much to put in. And what to do next." The best implementation of "next" is literally ONE thing -- not three, not a carousel, not a feed.<span class="insight">A + B add complexity to drive engagement. C removes complexity to drive clarity. The Sapphire data says users want simplicity more than advice.</span></div></div>
 
-    <div class="anno-card"><div class="anno-title"><span class="anno-section-num">2</span> Balance Hero</div><div class="anno-body"><span class="sapphire-tag">Sapphire</span> The #1 reason users open a financial app is to check their balance. Direction B replaced this with a score. Direction C makes the balance the <strong>largest, most prominent element</strong> on screen -- 44px, 800 weight, unmissable.<br><br><span class="cac-tag">CAC Analysis</span> The "Stash is managing $8,430 for you" subline (Stash+ only) remains -- it's the single highest-leverage retention line against the <span class="dp">38% month-12 renewal cliff</span>. But it's subtle, not competing with the balance.<span class="insight">Users open the app to answer "How much do I have?" Answer that instantly, then offer one action. Don't make them scroll past a score or advisor card to find their money.</span></div></div>
+    <div class="anno-card"><div class="anno-title"><span class="anno-section-num">2</span> Balance Hero</div><div class="anno-body"><span class="sapphire-tag">Sapphire</span> The #1 reason users open a financial app is to check their balance. Direction B replaced this with a score. Direction C makes the balance the <strong>largest, most prominent element</strong> on screen -- 44px, 800 weight, unmissable.<br><br><span class="cac-tag">CAC Analysis</span> The "Stash is managing $8,430 for you" subline remains -- it's the single highest-leverage retention line against the <span class="dp">38% month-12 renewal cliff</span>. But it's subtle, not competing with the balance.<span class="insight">Users open the app to answer "How much do I have?" Answer that instantly, then offer one action. Don't make them scroll past a score or advisor card to find their money.</span></div></div>
 
     <div class="anno-card"><div class="anno-title"><span class="anno-section-num">3</span> The One Thing</div><div class="anno-body"><span class="sapphire-tag">Sapphire</span> Sapphire's engagement framework recommends: <span class="dp">"Guide users to quick wins"</span> and <span class="dp">"Focus on reducing time-to-value in the first interaction."</span> A single, prominent action card is the fastest path to value.<br><br><span class="mx-tag">Mixpanel</span> Auto-Stash home funnel: <span class="dp">1.1% enable</span>. DD: <span class="dp">3 clicks in 90 days</span>. These features fail because they're buried in multi-section layouts. The One Thing card makes the highest-impact action impossible to miss.<br><br>Toggle user states above to see the card adapt. <strong>Fully Set Up</strong> shows green checkmarks confirming everything is working (reinforcement). <strong>No Auto-Stash</strong> shows a simple pitch with one CTA. <strong>No DD</strong> shows the DD pitch. Only ONE action at a time -- never a list.<br><br><span class="cac-tag">CAC</span> Sapphire identifies Stash's problem as <span class="dp">"stability/engagement, not acquisition"</span>. The One Thing card for set-up users ("47-day streak, next run Thursday") creates a daily check-in reason without demanding action.<span class="insight">Direction A scatters 6 CTAs across 10 sections. Direction B embeds them in a feed. Direction C shows exactly ONE -- the one that matters most right now. Cognitive load: zero.</span></div></div>
 
@@ -812,7 +804,8 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
 <div class="main-layout hidden" id="dirD">
   <div class="phone-frame">
     <div class="status-bar"><span>9:41</span><div class="status-bar-right"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l22 22"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="6" width="4" height="12" rx="1"/><rect x="7" y="4" width="4" height="14" rx="1"/><rect x="13" y="2" width="4" height="16" rx="1"/><rect x="19" y="0" width="4" height="18" rx="1"/></svg><svg width="22" height="12" viewBox="0 0 22 12" fill="none"><rect x="0" y="1" width="18" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="3" width="13" height="6" rx="1" fill="currentColor"/><path d="M19.5 4.5V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
-    <div class="toolbar"><div class="toolbar-left"><div class="avatar">JR</div><span class="toolbar-logo">Stash</span></div><div class="toolbar-right"><div class="toolbar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div><span class="upgrade-pill" id="D-tierBadge-starter">Upgrade</span><span class="stashplus-badge hidden" id="D-tierBadge-stashplus">Stash+</span></div></div>
+    <div class="phone-scroll-area">
+    <div class="toolbar"><div class="toolbar-left"><div class="avatar">JR</div><span class="toolbar-logo">Stash</span></div><div class="toolbar-right"><div class="toolbar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div></div></div>
 
     <!-- D Hero: Balance + Value Line -->
     <div class="dirD-hero">
@@ -825,6 +818,10 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
       <div class="dirD-managing hidden" id="D-managing">Stash is managing <strong id="D-managing-val">$8,430</strong> for you</div>
       <div class="dirD-value-line" id="D-value-line">
         <span class="dirD-value-line-text">Stash value this month: <strong id="D-value-amount">+$354.65</strong></span>
+      </div>
+      <div class="dirD-last-earn" id="D-last-earn">
+        <svg class="dirD-last-earn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        <span class="dirD-last-earn-text" id="D-last-earn-text">Last: <strong>+$0.87 AMZN</strong> from Starbucks &middot; 2h ago</span>
       </div>
       <div class="dirD-sparkline">
         <svg viewBox="0 0 350 36" preserveAspectRatio="none">
@@ -948,7 +945,7 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
             <div class="dirD-acct-icon d-retire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
             <div>
               <div class="dirD-acct-name">Retire</div>
-              <div class="dirD-acct-sub hidden" id="D-retire-match"><span class="match-tag">3% match active</span></div>
+              <div class="dirD-acct-sub" id="D-retire-match"><span class="match-tag">3% match active</span></div>
             </div>
           </div>
           <div class="dirD-acct-right"><span class="dirD-acct-chg" id="D-retire-chg">+$111</span><span class="dirD-acct-bal" id="D-retire-bal">$2,261</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div>
@@ -984,16 +981,17 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
       </div>
 
-      <!-- Quick Actions -->
-      <div class="dirD-quick-actions">
-        <button class="dirD-quick-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Add Cash</button>
-        <button class="dirD-quick-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Invest</button>
-        <button class="dirD-quick-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>Transfer</button>
-      </div>
-
       <div style="padding: 12px 0 20px">
         <div class="footer-disclosure">Investment advisory services offered by Stash Investments LLC, an SEC-registered investment adviser. All investing involves risk, including loss of principal.</div>
       </div>
+    </div>
+    </div>
+
+    <!-- Quick Actions: pinned above tab bar, always visible -->
+    <div class="dirD-quick-actions">
+      <button class="dirD-quick-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Add Cash</button>
+      <button class="dirD-quick-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Invest</button>
+      <button class="dirD-quick-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>Transfer</button>
     </div>
 
     <div class="tab-bar"><div class="tab-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="tab-label">My Stash</span></div><div class="tab-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span class="tab-label">Invest</span></div><div class="tab-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="tab-label">Transfer</span></div><div class="tab-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span class="tab-label">Bank</span></div><div class="tab-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="tab-label">Profile</span></div></div>
@@ -1003,37 +1001,32 @@ body { font-family: var(--font-body); background: #F0F1F3; min-height: 100vh; }
   <div class="annotations-col">
     <div class="anno-card"><div class="anno-title"><span class="anno-section-num">1</span> Design Philosophy</div><div class="anno-body"><span class="from-tag">Hybrid</span> Direction D applies the same data-driven rigor as A, B, and C but cherry-picks <strong>only the highest-impact element</strong> from each, validated against all four data sources.<br><br>&bull; <span class="from-tag">From C</span> Radical simplicity, balance-first hero, state-driven One Thing<br>&bull; <span class="from-tag">From B</span> Condensed feed for Stock-Back discovery, ghost items for loss aversion<br>&bull; <span class="from-tag">From A</span> Retention proof metrics, "managing" line, Braze slot<br><br><span class="sapphire-tag">Sapphire</span> Ease of use (#3) demands simplicity. <span class="cac-tag">CAC</span> 38% renewal cliff demands retention proof. <span class="mx-tag">Mixpanel</span> 2% Stock-Back funnel demands discovery mechanics. No single direction served all three. D does.<span class="insight">The best design isn't A, B, or C -- it's the data speaking through all three, with nothing added that the data doesn't justify.</span></div></div>
 
-    <div class="anno-card"><div class="anno-title"><span class="anno-section-num">2</span> Balance Hero + Value Line</div><div class="anno-body"><span class="from-tag">From C</span> <span class="sapphire-tag">Sapphire</span> The #1 reason users open a financial app is to check their balance. 44px, 800 weight, unmissable. Same as C.<br><br><span class="fix-tag">New</span> <strong>"Stash value this month: +$354.65"</strong> directly addresses the <span class="dp">#1 churn driver -- 52% cite "fees too high"</span>. For a $12/mo Stash+ subscriber, that's a <span class="dp">29:1 value-to-cost ratio</span> made visible every session. No other fintech does this.<br><br><span class="cac-tag">CAC</span> "Stash is managing $8,430 for you" (Stash+ only) remains -- the single highest-leverage retention line against the <span class="dp">38% month-12 renewal cliff</span>.<span class="insight">Two lines solve two problems: the managing line says "we're working for you." The value line says "and here's exactly how much we earned you." Together they answer: "Why do I pay for Stash?" Every session.</span></div></div>
+    <div class="anno-card"><div class="anno-title"><span class="anno-section-num">2</span> Balance Hero + Value Line</div><div class="anno-body"><span class="from-tag">From C</span> <span class="sapphire-tag">Sapphire</span> The #1 reason users open a financial app is to check their balance. 44px, 800 weight, unmissable. Same as C.<br><br><span class="fix-tag">New</span> <strong>"Stash value this month: +$354.65"</strong> directly addresses the <span class="dp">#1 churn driver -- 52% cite "fees too high"</span>. For a $12/mo subscriber, that's a <span class="dp">29:1 value-to-cost ratio</span> made visible every session. No other fintech does this.<br><br><span class="cac-tag">CAC</span> "Stash is managing $8,430 for you" remains -- the single highest-leverage retention line against the <span class="dp">38% month-12 renewal cliff</span>.<span class="fix-tag">Heatmap</span> <strong>"Last: +$0.87 AMZN from Starbucks"</strong> pulls B's Stock-Back delight moment above the fold. Heatmap data shows significant click drop-off below the fold -- this ensures the #1 discovery mechanic is visible without scrolling.<span class="insight">Three lines in the hero solve three problems: the managing line says "we're working for you." The value line says "here's how much we earned you." The last-earn line says "and it just happened 2 hours ago." Balance + value + delight, all above the fold.</span></div></div>
 
     <div class="anno-card"><div class="anno-title"><span class="anno-section-num">3</span> The One Thing (Improved)</div><div class="anno-body"><span class="from-tag">From C</span> Single-action focus. <span class="fix-tag">Upgraded</span> For fully-set-up users: <strong>not checkmarks</strong>. Shows last Auto-Stash run, forward projection, and a subtle "increase" secondary CTA.<br><br><span class="sapphire-tag">Sapphire</span> "Guide users to quick wins" and "reduce time-to-value." All three original directions <span class="dp">failed to create a daily pull for set-up users</span>. A gave market news (#13 priority). B gave a static score. C gave checkmarks. D gives daily-changing content: "Auto-Stash ran Thursday: +$50. On pace for $15,000 by Sept."<br><br><span class="mx-tag">Mixpanel</span> Auto-Stash projection clicks: <span class="dp">66K users</span>. Embedding this in the One Thing captures existing engagement. The "Increase by $10/wk" secondary CTA drives AUM growth without being aggressive.<br><br>Toggle states above to see: <strong>No Auto-Stash</strong> shows a focused $25/wk pitch. <strong>No DD</strong> shows the DD pitch. <strong>Low Balance</strong> shows an approachable $5/wk ask.<span class="insight">C's checkmarks say "nothing to do." D's last-run + projection says "look what just happened, here's where you're headed." Same simplicity, forward momentum added.</span></div></div>
 
     <div class="anno-card"><div class="anno-title"><span class="anno-section-num">4</span> Last Activity (Condensed Feed)</div><div class="anno-body"><span class="from-tag">From B</span> B's feed was right: showing individual Stock-Back transactions is the single best discovery mechanism. But the full feed had problems: empty for low-activity users, ad-heavy when ghost items dominate, 10+ items add scroll without engagement.<br><br><span class="fix-tag">Refined</span> <strong>2-3 items max.</strong> The magic is in the first items: "Earned $0.87 in AMZN from Starbucks" (Stock-Back delight), "$50 auto-invested" (reinforcement), "DD received" (confirmation).<br><br><span class="mx-tag">Mixpanel</span> Stock-Back: <span class="dp">2% home funnel entry</span>, <span class="dp">75K payouts</span>. Each transaction item turns an 8%-adopted feature into ambient discovery. <span class="dp">DD: 3 clicks in 90 days</span> -- the ghost item ("You missed $3.20 in Stock-Back this week") uses loss aversion instead.<br><br><span class="sapphire-tag">Sapphire</span> Loss framing is <span class="dp">2-3x more motivating</span> than gain framing (Kahneman & Tversky). "You missed $3.20" hits harder than "You could earn $3.20."<span class="insight">B built a feed. D distills it to the 2-3 items that actually matter -- the ones that change daily and create the "what happened since I last checked" pull.</span></div></div>
 
-    <div class="anno-card"><div class="anno-title"><span class="anno-section-num">5</span> Accounts + 3% Match</div><div class="anno-body"><span class="from-tag">From C</span> Compact three-row layout. <span class="sapphire-tag">Sapphire</span> Banking integration (#4 criterion). Bank row shows Stock-Back earnings this month for ambient reinforcement.<br><br><span class="fix-tag">New</span> Retire row shows <strong>"3% match active"</strong> for Stash+ subscribers. <span class="sapphire-tag">Sapphire</span> packaging analysis identifies the 3% retirement match as a <span class="dp">top WTP (willingness-to-pay) driver</span> for Stash+. All three original directions mentioned Retire as an account row -- <span class="dp">none called out the match</span>.<br><br>This is the single most concrete, quantifiable upgrade benefit: "We match 3% of your retirement contributions." For Starter users, this row becomes an organic upgrade motivation without a button that converts 0%.<span class="insight">The strongest upgrade argument in the entire product was invisible on the home screen. One subtitle fixes it.</span></div></div>
+    <div class="anno-card"><div class="anno-title"><span class="anno-section-num">5</span> Accounts + 3% Match</div><div class="anno-body"><span class="from-tag">From C</span> Compact three-row layout. <span class="sapphire-tag">Sapphire</span> Banking integration (#4 criterion). Bank row shows Stock-Back earnings this month for ambient reinforcement.<br><br><span class="fix-tag">New</span> Retire row shows <strong>"3% match active"</strong> for all users. <span class="sapphire-tag">Sapphire</span> packaging analysis identifies the 3% retirement match as a <span class="dp">top WTP (willingness-to-pay) driver</span>. All three original directions mentioned Retire as an account row -- <span class="dp">none called out the match</span>.<br><br>This is the single most concrete, quantifiable benefit: "We match 3% of your retirement contributions." Making it visible on the home screen reinforces daily value perception.<span class="insight">The strongest upgrade argument in the entire product was invisible on the home screen. One subtitle fixes it.</span></div></div>
 
     <div class="anno-card"><div class="anno-title"><span class="anno-section-num">6</span> Rewards + Value</div><div class="anno-body"><span class="from-tag">From C</span> Rewards line, expanded. <span class="sapphire-tag">Sapphire</span> Rewards ranks <span class="dp">#7 in purchase criteria</span> -- higher than financial advice (#13) or auto-investing (#14).<br><br><span class="fix-tag">Upgraded</span> Dual component: <strong>$127.30 Stock-Back</strong> (cumulative rewards) + <strong>$1,247 auto-invested YTD</strong> (retention proof). Two numbers visible in one component.<br><br><span class="cac-tag">CAC</span> Both numbers directly fight the <span class="dp">38% renewal cliff</span>. "$127 in free stock" answers "Is Stash worth it?" "$1,247 auto-invested" answers "Is Stash actually doing anything for me?" Both answered without scrolling.<br><br>Replaces A's value strip (horizontal pills that required scrolling, easy to miss) with a fixed, prominent component.<span class="insight">These two numbers are Stash's best anti-churn argument. A hid them in a scrollable strip. C showed one. D shows both, unmissably.</span></div></div>
 
     <div class="anno-card"><div class="anno-title"><span class="anno-section-num">7</span> Compact Braze</div><div class="anno-body"><span class="from-tag">From A</span> Server-driven lifecycle banner preserved. <span class="fix-tag">Refined</span> Compact single-line format (~60px) vs. A's full-width navy block (~120px).<br><br>B and C dropped the Braze slot entirely. This creates a practical constraint: the marketing team uses this placement for IRA campaigns, referral bonuses, and seasonal promotions. Removing it forces lifecycle comms into push/email only.<br><br>The compact format preserves marketing flexibility without dominating the screen or competing with the One Thing card for attention.<span class="insight">Removing Braze entirely (B, C) is a UX improvement but a political/practical problem. Shrinking it is the pragmatic answer.</span></div></div>
 
-    <div class="anno-card"><div class="anno-title"><span class="anno-section-num">8</span> What D Cuts (and Why)</div><div class="anno-body"><span class="fix-tag">Removed</span> Every element removed is justified by data:<br><br>&bull; <strong>Market Context</strong> -- Investment info not in Sapphire top criteria. Invest tab serves this.<br>&bull; <strong>Recommendations carousel</strong> -- <span class="dp">359K users</span> browse from Invest tab, not home.<br>&bull; <strong>Financial Health Score + rings</strong> -- Trust risk (#2 criterion), Acorns positioning, ceiling problem.<br>&bull; <strong>Full activity feed</strong> -- Power is in items 1-3. Items 4-10 add scroll without engagement.<br>&bull; <strong>Advisor card</strong> -- "Financial advice" ranks <span class="dp">#13 of 18</span>. AI Coach has <span class="dp">2% adoption</span>. Intelligence is expressed through One Thing curation logic instead.<br>&bull; <strong>Value strip pills</strong> -- Replaced by rewards + value component (more prominent, not scrollable).<br>&bull; <strong>Checkmarks (C's optimized state)</strong> -- Reassuring but creates no daily pull. Replaced with last-run + projection.<br><br><span class="sapphire-tag">Sapphire</span> Stash's problem is <span class="dp">"stability/engagement, not acquisition"</span>. Every element kept in D drives engagement, retention, or feature adoption. Every element cut was either low-priority per Sapphire or redundant.<span class="insight">D doesn't remove anything the data says works. It removes everything the data says doesn't.</span></div></div>
+    <div class="anno-card"><div class="anno-title"><span class="anno-section-num">8</span> Sticky Quick Actions</div><div class="anno-body"><span class="fix-tag">Heatmap</span> Click heatmap data shows <span class="dp">significant drop-off below the fold</span>. Quick Actions (Add Cash, Invest, Transfer) were the highest-intent buttons on screen -- and they were buried at the bottom of a 7-section scroll.<br><br><span class="sapphire-tag">Sapphire</span> <span class="dp">"Integration with banking / ability to move money in/out easily"</span> is the #4 purchase criterion. Money-movement actions must be instantly accessible, not hidden behind scrolling.<br><br>Now positioned as a <strong>sticky bar above the tab bar</strong> -- always visible regardless of scroll position. Pattern used by Revolut, Cash App, and Monzo (the highest-retention banking apps). "Add Cash" is the primary action (green) because deposits feed Auto-Stash and grow AUM.<span class="insight">A user who opens the app ready to add cash should never have to scroll. The highest-intent action must be the easiest to reach.</span></div></div>
+
+    <div class="anno-card"><div class="anno-title"><span class="anno-section-num">9</span> What D Cuts (and Why)</div><div class="anno-body"><span class="fix-tag">Removed</span> Every element removed is justified by data:<br><br>&bull; <strong>Market Context</strong> -- Investment info not in Sapphire top criteria. Invest tab serves this.<br>&bull; <strong>Recommendations carousel</strong> -- <span class="dp">359K users</span> browse from Invest tab, not home.<br>&bull; <strong>Financial Health Score + rings</strong> -- Trust risk (#2 criterion), Acorns positioning, ceiling problem.<br>&bull; <strong>Full activity feed</strong> -- Power is in items 1-3. Items 4-10 add scroll without engagement.<br>&bull; <strong>Advisor card</strong> -- "Financial advice" ranks <span class="dp">#13 of 18</span>. AI Coach has <span class="dp">2% adoption</span>. Intelligence is expressed through One Thing curation logic instead.<br>&bull; <strong>Value strip pills</strong> -- Replaced by rewards + value component (more prominent, not scrollable).<br>&bull; <strong>Checkmarks (C's optimized state)</strong> -- Reassuring but creates no daily pull. Replaced with last-run + projection.<br><br><span class="sapphire-tag">Sapphire</span> Stash's problem is <span class="dp">"stability/engagement, not acquisition"</span>. Every element kept in D drives engagement, retention, or feature adoption. Every element cut was either low-priority per Sapphire or redundant.<span class="insight">D doesn't remove anything the data says works. It removes everything the data says doesn't.</span></div></div>
   </div>
 </div>
 
 <script>
 let currentDir = 'A';
-let currentTier = 'stashplus';
 let currentState = 'optimized';
 
 function setDir(dir) {
   currentDir = dir;
   document.querySelectorAll('[data-dir]').forEach(b => b.classList.toggle('active', b.dataset.dir === dir));
   ['A','B','C','D'].forEach(d => document.getElementById('dir'+d).classList.toggle('hidden', dir !== d));
-  render();
-}
-
-function setTier(tier) {
-  currentTier = tier;
-  document.querySelectorAll('[data-tier]').forEach(b => b.classList.toggle('active', b.dataset.tier === tier));
   render();
 }
 
@@ -1051,27 +1044,21 @@ function render() {
 }
 
 function renderA() {
-  const isStarter = currentTier === 'starter';
   const isLowBal = currentState === 'low-balance';
-  document.getElementById('tierBadge-starter').classList.toggle('hidden', !isStarter);
-  document.getElementById('tierBadge-stashplus').classList.toggle('hidden', isStarter);
-  document.getElementById('hero-managing').classList.toggle('hidden', isStarter || isLowBal);
+  document.getElementById('hero-managing').classList.toggle('hidden', isLowBal);
 
   const advisorState = isLowBal ? 'no-autostash' : currentState;
   document.getElementById('advisor-optimized').classList.toggle('hidden', advisorState !== 'optimized');
   document.getElementById('advisor-no-autostash').classList.toggle('hidden', advisorState !== 'no-autostash');
   document.getElementById('advisor-no-dd').classList.toggle('hidden', advisorState !== 'no-dd');
-  document.querySelectorAll('[id^="advisor-upsell"]').forEach(el => el.classList.toggle('hidden', !isStarter));
 
   const investSub = document.getElementById('invest-subtitle');
   if (isLowBal) {
     investSub.textContent = 'Getting started';
   } else {
-    investSub.innerHTML = isStarter ? 'Personal Portfolio' : 'Smart Portfolio: <span class="highlight-green">on track</span>';
+    investSub.innerHTML = 'Smart Portfolio: <span class="highlight-green">on track</span>';
   }
-  renderValueStrip(isStarter, isLowBal);
-  document.getElementById('market-impact-unlocked').classList.toggle('hidden', isStarter);
-  document.getElementById('market-impact-locked').classList.toggle('hidden', !isStarter);
+  renderValueStrip(isLowBal);
 
   const ddInactive = currentState === 'no-dd' || isLowBal;
   document.getElementById('dd-card-active').classList.toggle('hidden', ddInactive);
@@ -1104,18 +1091,18 @@ function renderA() {
   }
 }
 
-function renderValueStrip(isStarter, isLowBal) {
+function renderValueStrip(isLowBal) {
   const strip = document.getElementById('valueStrip');
   const pills = isLowBal ? [
-    { icon: 'tag', color: 'teal', value: '$0', label: 'Stock-Back earned', locked: false },
-    { icon: 'portfolio', color: 'green', value: '$0', label: 'Managed for you', locked: isStarter },
-    { icon: 'auto', color: 'green', value: '$0', label: 'Auto-invested (YTD)', locked: false },
-    { icon: 'streak', color: 'amber', value: '0 days', label: 'Auto-Stash streak', locked: false }
+    { icon: 'tag', color: 'teal', value: '$0', label: 'Stock-Back earned' },
+    { icon: 'portfolio', color: 'green', value: '$0', label: 'Managed for you' },
+    { icon: 'auto', color: 'green', value: '$0', label: 'Auto-invested (YTD)' },
+    { icon: 'streak', color: 'amber', value: '0 days', label: 'Auto-Stash streak' }
   ] : [
-    { icon: 'tag', color: 'teal', value: '$127', label: 'Stock-Back earned', locked: false },
-    { icon: 'portfolio', color: 'green', value: '$8,430', label: 'Managed for you', locked: isStarter },
-    { icon: 'auto', color: 'green', value: '$1,247', label: 'Auto-invested (YTD)', locked: false },
-    { icon: 'streak', color: 'amber', value: '47 days', label: 'Auto-Stash streak', locked: false }
+    { icon: 'tag', color: 'teal', value: '$127', label: 'Stock-Back earned' },
+    { icon: 'portfolio', color: 'green', value: '$8,430', label: 'Managed for you' },
+    { icon: 'auto', color: 'green', value: '$1,247', label: 'Auto-invested (YTD)' },
+    { icon: 'streak', color: 'amber', value: '47 days', label: 'Auto-Stash streak' }
   ];
   const icons = {
     tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>',
@@ -1123,33 +1110,26 @@ function renderValueStrip(isStarter, isLowBal) {
     auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
     streak: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>'
   };
-  const lockSVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 3c1.66 0 3 1.34 3 3v2H9V6c0-1.66 1.34-3 3-3z"/></svg>';
-  strip.innerHTML = pills.map(p => `<div class="value-pill ${p.locked?'locked':''}" style="position:relative">${p.locked?`<div class="lock-badge">${lockSVG}</div>`:''}<div class="value-pill-icon ${p.color}">${icons[p.icon]}</div><div><div class="value-pill-number">${p.value}</div><div class="value-pill-label">${p.label}</div></div></div>`).join('');
+  strip.innerHTML = pills.map(p => `<div class="value-pill"><div class="value-pill-icon ${p.color}">${icons[p.icon]}</div><div><div class="value-pill-number">${p.value}</div><div class="value-pill-label">${p.label}</div></div></div>`).join('');
 }
 
 function renderB() {
-  const isStarter = currentTier === 'starter';
   const isLowBal = currentState === 'low-balance';
   const circ = 2 * Math.PI * 78;
   const miniCirc = 2 * Math.PI * 22;
 
-  document.getElementById('B-tierBadge-starter').classList.toggle('hidden', !isStarter);
-  document.getElementById('B-tierBadge-stashplus').classList.toggle('hidden', isStarter);
-  document.getElementById('B-potential-hint').classList.toggle('hidden', !isStarter);
-  document.getElementById('B-ring-potential').classList.toggle('hidden', !isStarter);
-
   let score, investPct, bankPct, savePct;
   if (isLowBal) {
-    score = isStarter ? 220 : 280;
+    score = 280;
     investPct = 0.15; bankPct = 0.10; savePct = 0.08;
   } else if (currentState === 'optimized') {
-    score = isStarter ? 680 : 780;
+    score = 780;
     investPct = 0.92; bankPct = 0.88; savePct = 0.74;
   } else if (currentState === 'no-autostash') {
-    score = isStarter ? 480 : 560;
+    score = 560;
     investPct = 0.35; bankPct = 0.88; savePct = 0.50;
   } else {
-    score = isStarter ? 530 : 620;
+    score = 620;
     investPct = 0.85; bankPct = 0.40; savePct = 0.65;
   }
 
@@ -1183,11 +1163,8 @@ function renderB() {
 }
 
 function renderC() {
-  const isStarter = currentTier === 'starter';
   const isLowBal = currentState === 'low-balance';
-  document.getElementById('C-tierBadge-starter').classList.toggle('hidden', !isStarter);
-  document.getElementById('C-tierBadge-stashplus').classList.toggle('hidden', isStarter);
-  document.getElementById('C-managing').classList.toggle('hidden', isStarter || isLowBal);
+  document.getElementById('C-managing').classList.toggle('hidden', isLowBal);
 
   const otState = isLowBal ? 'no-autostash' : currentState;
   document.getElementById('C-ot-optimized').classList.toggle('hidden', otState !== 'optimized');
@@ -1222,12 +1199,8 @@ function renderC() {
 }
 
 function renderD() {
-  const isStarter = currentTier === 'starter';
   const isLowBal = currentState === 'low-balance';
-
-  document.getElementById('D-tierBadge-starter').classList.toggle('hidden', !isStarter);
-  document.getElementById('D-tierBadge-stashplus').classList.toggle('hidden', isStarter);
-  document.getElementById('D-managing').classList.toggle('hidden', isStarter || isLowBal);
+  document.getElementById('D-managing').classList.toggle('hidden', isLowBal);
 
   if (isLowBal) {
     document.getElementById('D-balance').textContent = '$347';
@@ -1260,8 +1233,6 @@ function renderD() {
     if (el) el.classList.toggle('hidden', currentState !== s);
   });
 
-  document.getElementById('D-retire-match').classList.toggle('hidden', isStarter);
-
   const isNormal = !isLowBal;
   document.getElementById('D-activity-normal').classList.toggle('hidden', isLowBal);
   document.getElementById('D-activity-low').classList.toggle('hidden', !isLowBal);
@@ -1279,6 +1250,8 @@ function renderD() {
   const hasRewards = currentState !== 'no-dd' && !isLowBal;
   document.getElementById('D-rv-active').classList.toggle('hidden', !hasRewards);
   document.getElementById('D-rv-inactive').classList.toggle('hidden', hasRewards);
+
+  document.getElementById('D-last-earn').classList.toggle('hidden', !hasRewards);
 }
 
 render();
